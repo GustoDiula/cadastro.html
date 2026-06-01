@@ -8,15 +8,27 @@
     <script>
         function pesquisarCep(){
             const cep = document.getElementById("cep").value
+            
+            const validacep = /^[0-9]{8}$/
+            if(validacep.test(cep)){
             const link = "https://viacep.com.br/ws/" + cep + "/json/?callback=preencherEndereço"
             var script = document.createElement("script")
             script.src = link
             document.body.appendChild(script)
+            }else{
+                resposta.textContent = "O CEP foi digitado está fora do padão aceito."
+            }
         }
         function preencherEndereço(conteudo){
-            resposta.textContent = JSON.stringify(conteudo)
+            if("erro" in conteudo){
+            resposta.textContent = "O CEP digitado está incorreto"
+            document.getElementById("cep").value = ""
+            } else {
+                resposta.textContent = JSON.stringify(conteudo)
 
+            
         }
+    }
     </script>
 </head>
 <body>
